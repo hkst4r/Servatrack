@@ -28,12 +28,35 @@
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td colspan="4" class="text-center">
-                                No customers found.
-                            </td>
-                        </tr>
-                    </tbody>
+    @if ($customers->isEmpty())
+        <tr>
+            <td colspan="4" class="text-center">
+                No customers found.
+            </td>
+        </tr>
+    @endif
+
+    @foreach ($customers as $customer)
+        <tr>
+            <td>{{ $customer->first_name }}</td>
+            <td>{{ $customer->last_name }}</td>
+            <td>{{ $customer->email }}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-info" disabled>
+                    Show
+                </button>
+
+                <button class="btn btn-sm btn-outline-secondary" disabled>
+                    Edit
+                </button>
+
+                <button class="btn btn-sm btn-outline-danger" disabled>
+                    Delete
+                </button>
+            </td>
+        </tr>
+    @endforeach
+</tbody>
 
                 </table>
             </div>

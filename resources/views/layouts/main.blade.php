@@ -33,7 +33,7 @@
           <ul class="navbar-nav ml-auto">
 
             <li class="nav-item active">
-              <a class="nav-link" href="{{ url('/') }}">Customers</a>
+              <a class="nav-link" href="{{ route('customers.index') }}">Customers</a>
             </li>
 
             <li class="nav-item">
@@ -58,6 +58,6 @@
     <script src="{{ asset('js/jquery.min.js') }}"></script>
     <script src="{{ asset('js/popper.min.js') }}"></script>
     <script src="{{ asset('js/bootstrap.min.js') }}"></script>
-
+  
   </body>
 </html>
