@@ -7,19 +7,17 @@ use App\Models\Customer;
 
 class CustomerController extends Controller
 {
-    // Return the customers index view
     function index() {
         $customers = Customer::all();
         return view('customers.index', compact('customers'));
     }
 
-    // Return the customers create view
 function create() {
     $customer = new Customer();
     return view('customers.create', compact('customer'));
 }
 
-// Store a new customer
+
 function store(Request $request) {
     $validated = $request->validate([
         'first_name'=>'required|string|max:255',
@@ -34,4 +32,9 @@ function store(Request $request) {
     return redirect()->route('customers.index')
         ->with('message', 'Customer has been added successfully!');
 }
+
+    function show($id) {
+        $customer = Customer::findOrFail($id);//gives a 404 error if the customer is not found
+        return view('customers.show', compact('customer'));
+    }
 }

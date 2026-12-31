@@ -46,9 +46,7 @@
             <td>{{ $customer->last_name }}</td>
             <td>{{ $customer->email }}</td>
             <td>
-                <button class="btn btn-sm btn-outline-info" disabled>
-                    Show
-                </button>
+                <a href="{{ route('customers.show', $customer->id) }}" class="btn btn-sm btn-outline-info">Show</a>
 
                 <button class="btn btn-sm btn-outline-secondary" disabled>
                     Edit
