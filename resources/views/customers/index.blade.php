@@ -4,14 +4,18 @@
 
     <main class="py-5">
         <div class="container">
-
+    @if (session('message'))
+    <div class="alert alert-success" role="alert">
+        {{ session('message') }}
+    </div>
+    @endif
             <div class="d-flex align-items-center mb-4">
                 <h2 class="mb-0">Customers</h2>
 
                 <div class="ml-auto">
-                    <button class="btn btn-success" disabled>
-                        + Add customer
-                    </button>
+                    <a href="{{ route('customers.create') }}" class="btn btn-success">
+    + Add customer
+</a>
                 </div>
             </div>
 
