@@ -59,4 +59,18 @@ function store(Request $request) {
         return redirect()->route('customers.index')
             ->with('message', 'Customer has been updated successfully!');
     }
+
+    function destroy($id) {
+        $customer = Customer::findOrFail($id);
+
+        if ($customer->vehicles()->exists()) {
+            return back()->with('error',
+                'This customer cannot be deleted because they have registered vehicles.');
+        }
+
+        $customer->delete();
+
+        return back()->with('message',
+            'Customer has been deleted successfully!');
+    }
 }
