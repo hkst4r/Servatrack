@@ -47,10 +47,7 @@
             <td>{{ $customer->email }}</td>
             <td>
                 <a href="{{ route('customers.show', $customer->id) }}" class="btn btn-sm btn-outline-info">Show</a>
-
-                <button class="btn btn-sm btn-outline-secondary" disabled>
-                    Edit
-                </button>
+                <a href="{{ route('customers.edit', $customer->id) }}"class="btn btn-sm btn-outline-secondary">Edit</a>
 
                 <button class="btn btn-sm btn-outline-danger" disabled>
                     Delete
